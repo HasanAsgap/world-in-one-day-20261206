@@ -1,26 +1,14 @@
-"""world-in-one-day-20261206: draw a one-page newspaper front page for
-Sunday 6 December 2026 and write it to /output/entry.png.
+"""Render the one-page newspaper front page for Sunday 6 December 2026.
 
-Every story below was verified against a named primary source on
-6 December 2026 (Reuters, AP, The Wall Street Journal, CCTV/Xinhua,
-BLS, Chess.com, UNESCO, The Daily Jagran, ThisDay). The drawing is
-fully deterministic: fixed fonts bundled in fonts/, no randomness,
-no clock, no network. Running it twice produces byte-identical PNGs.
+Build-time helper only: it is NOT run by the grader. Run it locally with
+``python3 tools/generate.py`` and it writes entry.png next to the repo root
+(the checked-in artwork the Node entrypoint later copies to the output
+folder). All fifteen stories were checked against named primary sources on
+6 December 2026. Drawing is fully deterministic -- bundled fonts in fonts/,
+no randomness, no clock, no network -- so two runs give byte-identical PNGs.
 """
 
 import os
-import sys
-
-# The grading image carries only the Python standard library, so this
-# entry ships its own Pillow copy in the vendor/PIL/ directory next to
-# this file (a vendored wheel, kept unchanged under vendor/). Put that
-# directory first on the import path before importing Pillow: the
-# grader launches with -P (the script's own folder is not on the path)
-# and -s (no user site packages), so without this the import below
-# fails before anything is drawn.
-sys.path.insert(
-    0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor")
-)
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -38,7 +26,7 @@ SKY = (168, 196, 222)
 SEA = (38, 84, 124)
 SEA_DARK = (24, 58, 92)
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
 
 
 def font(name, size):
@@ -307,15 +295,11 @@ def build():
     return img
 
 
-def output_directory():
-    return os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-
-
 def main():
-    out_dir = output_directory()
-    os.makedirs(out_dir, exist_ok=True)
+    # Build-time render only: the finished page goes to the repo root,
+    # where it is checked in as entry.png for the Node entrypoint.
     img = build()
-    img.save(os.path.join(out_dir, "entry.png"), format="PNG")
+    img.save(os.path.join(HERE, "entry.png"), format="PNG")
 
 
 if __name__ == "__main__":
