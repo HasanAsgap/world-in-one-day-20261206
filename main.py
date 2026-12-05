@@ -12,12 +12,15 @@ import os
 import sys
 
 # The grading image carries only the Python standard library, so this
-# entry ships its own Pillow copy in the PIL/ directory next to this
-# file. Put that directory first on the import path before importing
-# Pillow: the grader launches with -P (the script's own folder is not
-# on the path) and -s (no user site packages), so without this the
-# import below fails before anything is drawn.
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# entry ships its own Pillow copy in the vendor/PIL/ directory next to
+# this file (a vendored wheel, kept unchanged under vendor/). Put that
+# directory first on the import path before importing Pillow: the
+# grader launches with -P (the script's own folder is not on the path)
+# and -s (no user site packages), so without this the import below
+# fails before anything is drawn.
+sys.path.insert(
+    0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor")
+)
 
 from PIL import Image, ImageDraw, ImageFont
 
